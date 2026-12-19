@@ -1,0 +1,211 @@
+{
+ "team": 12,
+ "day": 1,
+ "tag": "smoke60",
+ "note": "",
+ "source": "board",
+ "valid": true,
+ "problems": [],
+ "hub_problems": [],
+ "created": "2026-12-10T10:02:34",
+ "kit": "2026-12-02",
+ "scene": {
+  "file": "scene_12.npz",
+  "sha256_12": "aeb8590e5bee"
+ },
+ "info": {
+  "word_model": "qat8",
+  "word_type": "int8",
+  "word_bits": 8,
+  "word_bytes": 43416,
+  "word_place": "sram",
+  "word_kernel": "simd",
+  "gesture_model": "qat8",
+  "gesture_type": "int8",
+  "gesture_bits": 8,
+  "gesture_bytes": 41048,
+  "gesture_place": "sram",
+  "gesture_kernel": "simd",
+  "espnn": "yes",
+  "cpu_mhz": 240,
+  "sram_free": 254344,
+  "sram_largest": 196596,
+  "psram_size": 8388608,
+  "psram_free": 8097096,
+  "word_hop": 5,
+  "word_thr": "0.800",
+  "word_need": 2,
+  "word_cool": "1.00",
+  "gest_hop": 10,
+  "gest_thr": "0.700",
+  "gest_need": 3,
+  "gest_cool": "2.00",
+  "awake": "6.00"
+ },
+ "settings": "SETTINGS word_hop=5 word_thr=0.800 word_need=2 word_cool=1.00 gest_hop=10 gest_thr=0.700 gest_need=3 gest_cool=2.00 awake=6.00 word_win=1 gest_win=1",
+ "speed": 1.0,
+ "seconds": 60.0,
+ "events": [
+  {
+   "t": 2.4,
+   "kind": "gesture",
+   "label": "wave",
+   "conf": 1.0,
+   "model_us": 769,
+   "seq": 0,
+   "wall": 2.396
+  },
+  {
+   "t": 14.0,
+   "kind": "gesture",
+   "label": "knock",
+   "conf": 0.722,
+   "model_us": 760,
+   "seq": 1,
+   "wall": 13.999
+  },
+  {
+   "t": 16.8,
+   "kind": "gesture",
+   "label": "shake",
+   "conf": 0.996,
+   "model_us": 764,
+   "seq": 2,
+   "wall": 16.798
+  },
+  {
+   "t": 30.4,
+   "kind": "gesture",
+   "label": "wave",
+   "conf": 1.0,
+   "model_us": 765,
+   "seq": 3,
+   "wall": 30.396
+  },
+  {
+   "t": 33.6,
+   "kind": "gesture",
+   "label": "shake",
+   "conf": 0.995,
+   "model_us": 766,
+   "seq": 4,
+   "wall": 33.597
+  },
+  {
+   "t": 43.2,
+   "kind": "gesture",
+   "label": "tilt",
+   "conf": 1.0,
+   "model_us": 767,
+   "seq": 5,
+   "wall": 43.199
+  },
+  {
+   "t": 50.8,
+   "kind": "gesture",
+   "label": "circle",
+   "conf": 0.978,
+   "model_us": 766,
+   "seq": 6,
+   "wall": 50.796
+  },
+  {
+   "t": 58.2,
+   "kind": "gesture",
+   "label": "wave",
+   "conf": 1.0,
+   "model_us": 766,
+   "seq": 7,
+   "wall": 58.198
+  }
+ ],
+ "actions": [
+  {
+   "t": 2.4,
+   "action": "visitor",
+   "cause": "gesture:wave",
+   "seq": 0,
+   "wall": 2.396
+  },
+  {
+   "t": 14.0,
+   "action": "visitor",
+   "cause": "gesture:knock",
+   "seq": 1,
+   "wall": 13.999
+  },
+  {
+   "t": 16.8,
+   "action": "urgent",
+   "cause": "gesture:shake",
+   "seq": 2,
+   "wall": 16.798
+  },
+  {
+   "t": 30.4,
+   "action": "visitor",
+   "cause": "gesture:wave",
+   "seq": 3,
+   "wall": 30.396
+  },
+  {
+   "t": 33.6,
+   "action": "urgent",
+   "cause": "gesture:shake",
+   "seq": 4,
+   "wall": 33.597
+  },
+  {
+   "t": 43.2,
+   "action": "dnd",
+   "cause": "gesture:tilt",
+   "seq": 5,
+   "wall": 43.199
+  },
+  {
+   "t": 58.2,
+   "action": "visitor",
+   "cause": "gesture:wave",
+   "seq": 6,
+   "wall": 58.198
+  }
+ ],
+ "hub_replies": [],
+ "summary": {
+  "why": "end",
+  "audio_samples": 960000,
+  "imu_samples": 3000,
+  "frames_ok": 6001,
+  "bad_crc": 0,
+  "bad_len": 0,
+  "missing_frames": 0,
+  "feat_frames": 2999,
+  "feat_avg_us": 1780,
+  "feat_max_us": 1960,
+  "feat_total_us": 5339841,
+  "word_runs": 591,
+  "word_avg_us": 826,
+  "word_max_us": 892,
+  "word_total_us": 488561,
+  "gest_runs": 291,
+  "gest_avg_us": 762,
+  "gest_max_us": 771,
+  "gest_total_us": 221956,
+  "detect_total_us": 1315,
+  "detect_max_us": 8,
+  "send_total_us": 649,
+  "busy_total_us": 7954223,
+  "events": 8,
+  "actions": 7,
+  "bytes_in": 2034013,
+  "bytes_out": 356,
+  "wall_ms": 60003
+ },
+ "laptop": {
+  "bytes_sent": 2034000,
+  "wall_s": 60.0,
+  "late_max_s": 0.0,
+  "frames_dropped_from_board": 0,
+  "resyncs": 0
+ }
+}
