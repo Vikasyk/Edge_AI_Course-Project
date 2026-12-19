@@ -4,7 +4,9 @@
 
 Our ESP32-S3 recognizes speech and gestures, decides how to respond to a visitor and sends decisions to a local home hub. The hub estimates battery life, manages Do Not Disturb and writes a short reply. The five-minute demo runs offline using simulated sensor data.
 
-> **This repository contains the course submission.** To replay a day, you also need the instructor’s complete project kit, speech pool and our [Assignment 1 battery service](https://github.com/Vikasyk/edge_ai_Assignment_01). This repository contains the two model headers. For an exact firmware rebuild, obtain the rest of the final sketch from Team 12. The Windows launcher, board_check.json and newer local runs are also separate.
+**[Read the final eight-page report](Team12_Parallax_Project_Report.pdf)** · [ESP32 sketch](doorbell_system/doorbell_system.ino) · [Board benchmarks](board_check.json) · [Run a day](#run-a-day)
+
+The repository includes the firmware, trained models, demo scripts, hub, tests and all 11 board records used in the report. Live playback also needs the instructor's speech pool and our [Assignment 1 battery service](https://github.com/Vikasyk/edge_ai_Assignment_01). The saved runs can be evaluated without those dependencies or a board.
 
 ## How it works
 
@@ -52,8 +54,13 @@ We tuned on Day 1 and froze the settings before Day 2. We changed `word_hop` fro
 
 ## Prepare the demo laptop
 
-1. Start with the full instructor kit, including `requirements.txt`, `speech_pool.npz`, `door_scene.py`, `board_link.py`, `play_scene.py` and their supporting modules. Use a working copy and keep the original kit for reference.
-2. Copy the two model headers into the final Team 12 sketch directory. Copy `hub/`, the model files and the notebook into the working copy. Place the Assignment 1 repository at `prior\A1` with `app\main.py`, `model\config.json` and `model\model.pt`.
+1. Clone this repository. Place the instructor-supplied speech_pool.npz beside team_audio.py in its root directory.
+2. From the project root, clone the Assignment 1 repository using the command below. Check that prior\A1 contains app\main.py, model\config.json and model\model.pt.
+
+```powershell
+git clone https://github.com/Vikasyk/edge_ai_Assignment_01.git prior\A1
+```
+
 3. For a fresh setup, use Python 3.11–3.13. In PowerShell, run the following from the full project folder. Skip installation if the project environment is already prepared.
 
 ```powershell
@@ -119,14 +126,16 @@ Look for `qat8`, `sram` and `simd` on both models. During playback, follow a det
 | [Day 2 baseline](run_12_day2_baseline.json) | 86% | 86% | 60 |
 | [Day 2 final](run_12_day2_final_hub127.json) | 88% | 90% | 36 |
 | [Day 3 rehearsal](run_12_day3_rehearsal_day3.json) | 72% | 90% | 12 |
+| [Day 3 repeat](run_12_day3_demo_20261219_071736_645125.json) | 72% | 90% | 12 |
+| [Day 5](run_12_day5_demo_20261219_072523_371330.json) | 83% | 100% | 0 |
 
-The Day 3 rehearsal returned 31 battery-backed replies for 31 actions, averaging 32 ms. One false wake-up in five minutes corresponds to 12 per streamed hour. The two-point Day 2 recall improvement represents one additional correct action.
+The Day 3 rehearsal returned 31 battery-backed replies for 31 actions, averaging 32 ms. The repeat used the same scene and averaged 29 ms. Day 5 returned 34 replies for 34 decisions, with 34 of 41 expected actions recognized. One false wake-up in five minutes corresponds to 12 per streamed hour. The two-point Day 2 recall improvement represents one additional correct action.
 
 ### Hardware cost
 
-The board benchmarks compare flash, SRAM and PSRAM with C, ANSI and SIMD kernels. Word inference took 4,318 µs with flash and C and 821 µs with SRAM and SIMD, about **5.26× faster** for that inference. The comparison changes both memory placement and kernel.
+The [board benchmarks](board_check.json) compare flash, SRAM and PSRAM with C, ANSI and SIMD kernels. Word inference took 4,318 µs with flash and C and 821 µs with SRAM and SIMD, about **5.26× faster** for that inference. The comparison changes both memory placement and kernel.
 
-Our separately submitted report estimates **52.4 J** per 300-second scene, including approximately 0.48 J for the two models and detection. We used measured busy times and datasheet power estimates at 240 MHz with radios off. Energy equals idle power times total duration plus the active power increment times busy duration. UART polling can raise actual power above the idle assumption. The A1 model does not directly account for compute energy.
+Our [project report](Team12_Parallax_Project_Report.pdf) estimates **52.4 J** per 300-second scene, including approximately 0.48 J for the two models and detection. We used measured busy times and datasheet power estimates at 240 MHz with radios off. Energy equals idle power times total duration plus the active power increment times busy duration. UART polling can raise actual power above the idle assumption. The A1 model does not directly account for compute energy.
 
 ### Limitations and responsible AI
 
@@ -134,9 +143,37 @@ A missed knock can also lose the command that follows. Requiring several matches
 
 A deployed device could keep raw audio local, making it harder to replay errors. Here the laptop generates the inputs and the board returns compact detections and decisions. The hub uses [template replies](hub/reply.py) and reports unknown battery life if A1 is unavailable.
 
-## Submission files and team work
+## Verify the results
 
-- [Notebook with outputs](project_models.ipynb) and the two model files document model selection and quantization.
-- [Model headers](doorbell_system/) contain the exported word and gesture models. The [hub](hub/) contains the API and reply logic.
-- The submission includes eight board records. Besides the five linked above, it contains the [initial demo](run_12_demo.json) and the earlier [Day 1](run_12_final.json) and [Day 2](run_12_day2_final.json) final runs.
-- Team work covered audio and word recognition, gestures and door logic, hardware timing and energy estimates, and hub integration and evaluation.
+The scene answer keys are included for the recorded days. With NumPy installed, run the scorer against a full-length record. It prints the metrics and writes a separate score JSON.
+
+```powershell
+.\.venv\Scripts\python.exe score_scene.py run_12_day5_demo_20261219_072523_371330.json
+```
+
+For the automated checks, install the demo dependencies above and make g++ available on PATH. The [test fixture](tests/fixtures/door_logic.kit.h) is the original course detector used only for comparison. The [deployed detector](doorbell_system/door_logic.h) is part of the Arduino sketch.
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install pytest httpx
+.\.venv\Scripts\python.exe -m pytest tests -q
+```
+
+The [report builder](tools/make_report.py) uses the saved results and replays Day 3 in the Python twin. To regenerate the HTML and figures, first generate Day 3 with the speech pool, then run the builder in HTML-only mode.
+
+```powershell
+.\.venv\Scripts\python.exe door_scene.py --team 12 --day 3
+.\.venv\Scripts\python.exe tools/make_report.py --html-only
+```
+
+## Submission files and contributions
+
+- [Notebook with outputs](project_models.ipynb), [model comparison](compare_models.json) and exported models document the training choices.
+- [Firmware](doorbell_system/) includes the sketch, feature extraction, inference, door logic and both model headers. The [hub](hub/) contains the API and reply logic.
+- In addition to the seven records in the results table, the archive includes the [initial demo](run_12_demo.json), [60-second link test](run_12_smoke60.json) and the earlier [Day 1](run_12_final.json) and [Day 2](run_12_day2_final.json) final runs.
+
+| Team member | Contribution |
+|---|---|
+| Gunasagar D | Audio features, word model selection and speech errors |
+| Nithesh B S | Gesture model, detection rules, settings search and voting experiment |
+| Vikas Y K | Memory placement, kernels, UART setup, processing costs and energy |
+| Naga Venkata Akhilesh Chandaluri | Battery integration, replies, latency, evaluation and responsible AI |

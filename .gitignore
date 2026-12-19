@@ -1,0 +1,16 @@
+.venv/
+.arduino/
+.edge_profile/
+prior/
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+*.log
+.env
+.env.*
+speech_pool.npz
+scene_*.npz
+models/
+report/
+sweep_day1.json
+run_12_*_score.json

@@ -1,0 +1,41 @@
+{
+ "runs": [
+  {
+   "run": "run_12_baseline.json",
+   "board_events": 45,
+   "twin_events": 45,
+   "identical": true
+  },
+  {
+   "run": "run_12_final.json",
+   "board_events": 43,
+   "twin_events": 43,
+   "identical": false
+  },
+  {
+   "run": "run_12_day2_baseline.json",
+   "board_events": 52,
+   "twin_events": 52,
+   "identical": true
+  },
+  {
+   "run": "run_12_day2_final.json",
+   "board_events": 53,
+   "twin_events": 53,
+   "identical": true
+  },
+  {
+   "run": "run_12_final_hub127.json",
+   "board_events": 43,
+   "twin_events": 43,
+   "identical": false
+  },
+  {
+   "run": "run_12_day2_final_hub127.json",
+   "board_events": 53,
+   "twin_events": 53,
+   "identical": true
+  }
+ ],
+ "text": "4 of the 6 valid board runs gave exactly the twin's detections and actions (same times, labels, actions). In the two day-1 final runs one wave fired one gesture run earlier on the board (58.2 s) than in the twin (58.4 s): ESP-NN requantises with an int32 multiplier and shift, our int_forward (and the twin) with float32 floor(x+0.5), so one probability near the 0.7 threshold crossed it one run earlier. Same score, same action."
+}

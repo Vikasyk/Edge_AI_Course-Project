@@ -1,0 +1,159 @@
+﻿<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>The Complete Smart Doorbell | Team 12 · Parallax</title>
+<style>
+@page{size:A4;margin:0}*{box-sizing:border-box}body{margin:0;color:#20384d;font:11.35pt/1.32 Calibri,Arial,sans-serif;-webkit-print-color-adjust:exact}
+section{position:relative;height:296.8mm;padding:13mm 16mm 17mm;break-after:page}section:last-child{break-after:auto}header,footer{color:#006c64;font:bold 9pt "Segoe UI";letter-spacing:1.35px}header{border-bottom:2px solid #11766c;padding-bottom:10px;margin-bottom:19px}footer{position:absolute;bottom:10mm;left:16mm;right:16mm;border-top:1px solid #bed1d4;padding-top:8px}header span,footer span{float:right;color:#435b71}
+h1,h2,h3{font-family:"Segoe UI";line-height:1.14;margin:0;color:#102f4a}h1{font-size:27pt;letter-spacing:-1px}h2{font-size:21pt;margin-bottom:11px}h3{font-size:13pt;color:#006b63;margin:17px 0 6px}p{margin:7px 0}b{color:#12354f}a{color:#006b63}small,.note{display:block;color:#496174;font-size:10pt;line-height:1.3;margin:6px 0}.lead{font-size:13pt;line-height:1.28;margin:14px 0;color:#23465b}
+table{width:100%;border-collapse:collapse;font-size:10.35pt;line-height:1.2;margin:10px 0}th,td{padding:6px 8px;text-align:left;border-bottom:1px solid #d2dfe3;vertical-align:top}th{color:white;background:#193c55;font-weight:600}tr:nth-child(odd) td{background:#f1f5f7}.best td,.models tr:nth-child(7) td{background:#d8f1eb!important;font-weight:bold}.numeric td,.numeric th{text-align:right}.numeric td:first-child,.numeric th:first-child{text-align:left}.dense{font-size:9.8pt}.dense td,.dense th{padding:5px 6px}
+aside{border-left:4px solid #12786b;background:#e9f6f2;padding:11px 14px;margin:14px 0}code{font:9.6pt Consolas;color:#125758}img{display:block;width:91%;margin:8px auto}.stats{display:flex;background:#133650;margin:17px 0;padding:15px;color:white;text-align:center}.stats div{width:33.33%;font-size:10.7pt}.stats b{display:block;color:#85e3cd;font:700 21pt "Segoe UI"}.stats div+div{border-left:1px solid #527082}.tight p{margin:6px 0}.tight h3{margin-top:13px}.tight{font-size:11pt}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.grid h3{margin-top:8px}
+section:nth-of-type(4) .dense td,section:nth-of-type(4) .dense th{padding:4px 5px}section:nth-of-type(4) .dense{font-size:9.6pt}section:nth-of-type(4) .dense:first-of-type td:nth-child(3){width:34%}section:nth-of-type(4) .dense:first-of-type td:nth-child(4){white-space:nowrap}section:nth-of-type(4) p{font-size:10.65pt;line-height:1.24}section:nth-of-type(4) .note,section:nth-of-type(4) small{font-size:9.4pt}section:nth-of-type(8) .note{margin:3px 0}section:nth-of-type(8) small{font-size:9.45pt}section:nth-of-type(8) h3{margin-top:10px}
+</style></head><body>
+<section>
+<header>AI255TBD &nbsp; / &nbsp; EDGE AI <span>TEAM 12 &nbsp; · &nbsp; PARALLAX</span></header>
+<h1>The Complete Smart Doorbell</h1>
+<p class="note">Course project report &nbsp; · &nbsp; 19 December 2026 &nbsp; · &nbsp; ESP32-S3-DevKitC-1 N16R8</p>
+<p><b>Vikas Y K &nbsp; · &nbsp; Gunasagar D &nbsp; · &nbsp; Nithesh B S &nbsp; · &nbsp; Naga Venkata Akhilesh Chandaluri</b></p>
+<p class="lead">A visitor waves, then says “go”. Our ESP32-S3 recognizes both events and decides to ring. A home hub checks whether to notify the owner and estimates how many days the battery might last.</p>
+<div class="stats"><div><b>36 / 42</b>Day 1 actions correct</div><div><b>37 / 42</b>Day 2 actions correct</div><div><b>13.28%</b>Day 1 board busy time</div></div>
+<h3>What improved</h3>
+<p>We tuned the detection rules on Day 1 and froze them before Day 2. Day 1 false visitor alerts fell from three to zero in five minutes. On Day 2 they fell from five to three, with one additional correct action. Mean action delay also increased. Missed knocks remained the main weakness.</p>
+<h3>Where each decision happens</h3>
+<table><tr><th>Stage</th><th>Input and work performed</th><th>Output</th></tr>
+<tr><td>Scene player<br>Laptop</td><td>Python generates a five-minute scene for Team 12. USB carries 16 kHz audio and 50 Hz six-axis motion.</td><td>Sensor samples only. The answer key stays on the laptop.</td></tr>
+<tr><td>Features and models<br>ESP32-S3</td><td>Assignment 2 supplies the audio pipeline. Assignments 3 and 4 supply the quantizer, gesture work and hardware tests.</td><td>Word and gesture scores from two neural networks.</td></tr>
+<tr><td>Door rules<br>ESP32-S3</td><td>Confidence, repeated matches and cooldowns turn predictions into detections. The door tracks a six-second command window.</td><td>Timed detections and actions over the serial link.</td></tr>
+<tr><td>Home hub<br>Laptop</td><td>The hub counts visits, maintains Do Not Disturb (DND) and calls our Assignment 1 battery service.</td><td>A template reply, battery estimate and notification flag.</td></tr></table>
+<h3>What a visitor can do</h3>
+<p>A wave or knock opens or renews the window. “Go” rings, “on” or a circle requests a message, “stop” or “off” cancels, and a shake signals urgency. The first accepted command closes the window. Otherwise it times out. A tilt toggles DND even when the door is waiting for a visitor.</p>
+<aside><b>Scope of the demonstration.</b> The laptop simulates the sensors and the owner interface. The board performs real inference over USB. The hub records whether it would notify the owner. The demo runs offline without a physical microphone, motion sensor or cloud service.</aside>
+<p>On the Day 3 repeat, a tilt at 155.40 s enabled DND. The hub held a ring at 173.59 s, then allowed an urgent request at 280.40 s. On Day 1, the IPv4 hub returned {{N_REPLIES}} battery-backed replies and held {{HELD}} rings or messages.</p>
+<footer>SYSTEM OVERVIEW <span>01 / 08</span></footer></section>
+
+<section>
+<header>TEAM 12 &nbsp; / &nbsp; PARALLAX <span>MODEL SELECTION</span></header>
+<h2>Choosing models for a continuous stream</h2>
+<p>The word model takes 49 frames of 13 mel-frequency cepstral coefficients (MFCCs). We use a 30 ms Hann window, 20 ms shift, 512-point FFT and 40 mel bands. The gesture model takes two seconds of motion, or 100 readings across six channels.</p>
+<table><tr><th>Network</th><th>Layer widths</th><th>Parameters</th><th>Six output classes</th></tr>
+<tr><td>Word</td><td>637 → 64 → 32 → 6</td><td>43,110</td><td>On, off, stop, go, unknown, silence</td></tr>
+<tr><td>Gesture</td><td>600 → 64 → 32 → 6</td><td>40,742</td><td>Idle, wave, circle, shake, knock, tilt</td></tr></table>
+<h3>Accuracy and confidence on held-out examples</h3>
+<p>Post-training quantization (PTQ) converts a trained model. Quantization-aware training (QAT) simulates rounding and clipping while learning. The table compares accuracy, mean top probability on correct examples and the fraction of correct predictions above 0.80.</p>
+<table class="numeric models dense"><tr><th rowspan="2">Method</th><th colspan="3">Word model</th><th colspan="3">Gesture model</th></tr><tr><th>Accuracy</th><th>Mean p</th><th>p &gt; 0.80</th><th>Accuracy</th><th>Mean p</th><th>p &gt; 0.80</th></tr>{{MODEL_ROWS}}</table>
+<small>Source · compare_models.json. The 0.80 comparison is common to both models. The final gesture detector uses 0.70.</small>
+<p><b>QAT8 matched float word accuracy.</b> Gesture accuracy fell from 94.2% to 91.7%. QAT2 achieved 94.2% on gestures, but only 55% of its correct predictions exceeded 0.80, compared with 98% for QAT8. A correct but low-confidence prediction may never trigger a command.</p>
+<h3>Why we chose QAT8 for both networks</h3>
+<p>We cached model probabilities in the Python twin and scored 4,320 Day 1 configurations. Three word models (PTQ8, QAT8, QAT4) paired with three gesture models (QAT8, QAT4, QAT2), each with 480 settings. The best action F1 with QAT8 gestures was 0.925, versus 0.902 with QAT2. Those configurations produced zero and two false wakes respectively.</p>
+<p>With a five-frame hop and two required matches, QAT8 word recall stayed at 0.923 for thresholds 0.6, 0.7, 0.8 and 0.9. PTQ8 and QAT4 dropped to 0.846 at 0.6. We preferred the more stable word model.</p>
+<aside><b>The deployed choice.</b> The highest-F1 sweep result got 37 of 42 actions right and added one wrong action. Our selected pair got 36 right and added none (F1 0.923). We accepted one more miss to avoid an unnecessary alert on the tuning day.</aside>
+<footer>TRAINING AND DAY 1 SEARCH <span>02 / 08</span></footer></section>
+<section>
+<header>TEAM 12 &nbsp; / &nbsp; PARALLAX <span>HARDWARE</span></header>
+<h2>Fitting two networks on the ESP32-S3</h2>
+<p>Our five quantizer functions cover tensor quantization, calibration, model conversion, integer inference and simulated quantization for training. We use symmetric 8-bit weights and 8-bit hidden activations. Products accumulate with 32-bit biases. Normalization and final softmax use floating point.</p>
+<h3>Measured time per inference</h3>
+<p>We moved both networks through flash, internal SRAM and external PSRAM. For each location we tested a C loop and the ESP-NN ANSI and SIMD kernels. SIMD applies one instruction to several data values. The cold test attempts cache eviction before each timed inference.</p>
+<table class="numeric dense"><tr><th rowspan="2">Memory</th><th rowspan="2">Kernel</th><th colspan="2">Word · µs</th><th colspan="2">Gesture · µs</th></tr><tr><th>Warm</th><th>Cold</th><th>Warm</th><th>Cold</th></tr>{{PLACE_ROWS}}</table>
+<small>Source · board_check.json. These are isolated benchmark averages. The next page reports timings during streaming.</small>
+<img src="placement.png" alt="Warm word and gesture inference times for all nine configurations. Internal SRAM with SIMD is fastest for both.">
+<p><b>Internal SRAM with SIMD was fastest for both models.</b> Against flash with C, the warm word time fell from 4,318 to 821 µs (5.26×) and gesture time from 4,055 to 744 µs (5.45×). Holding SIMD fixed, moving from PSRAM to SRAM reduced word time from 1,351 to 821 µs. Our firmware selects SRAM and SIMD at boot.</p>
+<h3>Why two-bit weights did not save space</h3>
+<p>Our exporter stores even two-bit values in whole bytes. Packing four weights per byte would reduce the word network's 43,008 weight bytes to 10,752 before biases and metadata. It would also need an unpacking step or a packed kernel. We did not benchmark that alternative.</p>
+
+<footer>PLACEMENT AND INFERENCE <span>03 / 08</span></footer></section>
+
+<section class="tight">
+<header>TEAM 12 &nbsp; / &nbsp; PARALLAX <span>RESOURCE COST</span></header>
+<h2>Where the five minutes went</h2>
+<p>On the Day 1 final stream the board spent <b>{{BUSY}} of 300 seconds</b> processing data. Feature extraction took 8.90% of the stream, compared with 1.20% for both networks combined. An improvement to MFCC processing would affect a larger share of the workload.</p>
+<table class="dense"><tr><th>Stage</th><th>Where</th><th>Memory or transfer size</th><th>Mean time</th><th>Runs/s</th><th>Busy share</th></tr>{{COST_TABLE}}</table>
+<small>Board values come from run_12_final.json. Mean times use unrounded totals divided by counts. The framing row is the remaining busy time divided by received frames. Hub timings use 36 actions from run_12_final_hub127.json and include HTTP for A1. A dash means the metric does not apply.</small>
+<h3>Runtime memory beyond the weights</h3>
+<p>The SRAM copies contain 84,464 B of weights and biases, plus 96 B of alignment allowance per network. Originals remain in flash. Scale and normalization data are separate. Both networks reuse the two 1,024 B activation buffers. The input windows are floats. The two 84 B detectors, 44 B settings and 4 B door state total 216 B on the 32-bit layout.</p>
+<p>The INFO free-memory reading precedes the streaming MFCC allocations. Their 52,452 B is a calculated heap requirement. The code uses ordinary allocation, so it does not verify which RAM holds every array. The benchmark also reserves 256 KiB of PSRAM for cache eviction when available.</p>
+<h3>What crosses the serial link</h3>
+<table class="dense"><tr><th>Day 1 stream</th><th>Calculation</th><th>Bytes</th></tr>
+<tr><td>Audio and motion</td><td>4,800,000 × 2 + 15,000 × 6 × 2</td><td>9,780,000</td></tr>
+<tr><td>Frame overhead</td><td>30,000 data frames × 13 B + 13 B end frame</td><td>390,013</td></tr>
+<tr><td><b>Total into board</b></td><td>UART at 921,600 baud</td><td><b>{{BYTES_IN}}</b></td></tr>
+<tr><td>Events and actions out</td><td>43 detections × 27 B + 36 decisions × 20 B</td><td>{{BYTES_OUT}}</td></tr>
+<tr><td>Including final summary</td><td>Recorded count + reconstructed {{SUMMARY1}} B summary frame</td><td>{{TOTAL1}}</td></tr></table>
+<p>The <code>bytes_out</code> counter excludes the summary. Day 2 sent {{BYTES_OUT2}} B ({{TOTAL2}} B with summary). We exclude the text handshake. Raw audio alone would require {{RAW_AUDIO}} B per scene or {{RAW_24H}} GB in 24 hours.</p>
+<footer>DAY 1 FINAL · STREAMING MEASUREMENTS <span>04 / 08</span></footer></section>
+
+<section>
+<header>TEAM 12 &nbsp; / &nbsp; PARALLAX <span>POWER AND BATTERY</span></header>
+<h2>Estimated energy and battery life</h2>
+<p>Board timers supply the processing times. Datasheet currents give a chip-level energy estimate. Our calculation uses a 3.3 V supply, 240 MHz, radios off and the datasheet column for enabled peripheral clocks.</p>
+<table><tr><th>Reference state</th><th>Current</th><th>Power at 3.3 V</th></tr>
+<tr><td>Both cores idle (WAITI)</td><td>47.6 mA</td><td>{{P_IDLE}} W</td></tr>
+<tr><td>One core doing 128-bit data access, other idle</td><td>87.9 mA</td><td>{{P_ACT}} W</td></tr></table>
+<small>Source · Espressif, <a href="https://documentation.espressif.com/esp32-s3_datasheet_en.pdf#page=67">ESP32-S3 Series Datasheet, table 5-9, p. 67</a>. We use the same active reference for all stages, including scalar calculations.</small>
+<h3>Day 1 energy calculation</h3>
+<p>We count idle power for all 300 seconds. Each busy second adds only the difference between the active and idle references, approximately {{DP}} J. This avoids counting the idle component twice.</p>
+<table class="numeric"><tr><th>Stage</th><th>Share of stream</th><th>Busy time</th><th>Additional energy</th></tr>{{E_ROWS}}</table>
+<aside><b>Total = idle power × duration + (active power − idle power) × busy time</b><br>{{E_IDLE}} J baseline + {{E_STAGES}} J for processing = <b>{{E_TOTAL}} J per scene</b>, or {{P_AVG}} W on average. The {{E_AI}} J for both models and detection is already included.</aside>
+<p>The baseline used {{BUSY_B}} busy seconds. The final settings added {{DBUSY}} seconds, about {{DE}} J, while recovering two additional words on Day 1. The firmware polls the UART between frames. Its waiting time may consume more power than WAITI, and using the SIMD reference for scalar work may overstate that work's cost. A power meter would resolve both uncertainties.</p>
+<h3>Why the Assignment 1 estimate is different</h3>
+<p>The hub supplies battery voltage, temperature, Wi-Fi signal strength, device age and the detected visitor count as rings per day. On Day 1 it counted {{VIS_FOUND}} of {{VIS_TRUE}} visitors. The prediction fell from {{DAYS_START}} days at the first recorded reply to {{DAYS_END}} days at the last. Missed or duplicate visitors can change that estimate.</p>
+<p>Our battery model has no input for inference time. A hypothetical 3.7 V, 5 Ah pack stores 66.6 kJ. At the estimated continuous load it would last about 4.4 days before losses. That scenario differs from an intermittently active doorbell. The processor remains awake between commands.</p>
+<footer>ENERGY ESTIMATE · DATASHEET ASSUMPTIONS <span>05 / 08</span></footer></section>
+<section class="tight">
+<header>TEAM 12 &nbsp; / &nbsp; PARALLAX <span>STREAM EVALUATION</span></header>
+<h2>What changed on Days 1 and 2</h2>
+<p>We kept both QAT8 models, SRAM placement, SIMD kernels and each day's scene fixed. The board baseline used the kit detector settings. Only the final runs used the hub. Playback sends hub requests on a separate laptop thread after each board decision.</p>
+<table class="dense"><tr><th>Detector</th><th>Kit baseline</th><th>Frozen configuration</th><th>Cooldown</th></tr>
+<tr><td>Word</td><td>Every 200 ms, 2 matches ≥ 0.80</td><td>Every 100 ms, 2 matches ≥ 0.80</td><td>1 second</td></tr>
+<tr><td>Gesture</td><td>Every 200 ms, 2 matches ≥ 0.80</td><td>Every 200 ms, 3 matches ≥ 0.70</td><td>2 seconds</td></tr></table>
+<p>The same eligible class must win consecutive checks. Three gesture predictions span 400 ms from first to third. This rejects isolated peaks while the lower threshold admits weaker gestures. We also tested wider voting windows. They did not improve Day 1, so the firmware uses consecutive matches.</p>
+<h3>Board results on the same five-minute scenes</h3>
+<table class="dense"><tr><th>Scene</th><th>Settings</th><th>Word<br>R / P</th><th>Gesture<br>R / P</th><th>Action recall<br>(correct) / precision</th><th>False<br>wakes/h</th><th>Action<br>delay</th></tr>{{EVAL_ROWS}}</table>
+<small>R = recall, correct divided by expected. P = precision, correct divided by reported. The scorer matches each label once, from 0.5 s early to 2.5 s late. Delay is the mean signed time difference for matching actions. One false wake in five minutes equals 12 per streamed hour.</small>
+<img src="before_after.png" alt="Day 1 and Day 2 action recall and precision rose while false wakes decreased.">
+<p><b>Day 1.</b> The final detector added four correct actions and produced no wrong ones. It missed 6 of 42. Word recall rose from 0.77 to 0.92. The stricter gesture rule coincided with longer action delays.</p>
+<p><b>Day 2.</b> We gained one correct action out of 42. Action F1 rose from 0.86 to 0.89, but word precision fell from 0.79 to 0.68. The door can ignore a false word while asleep. A missed wake-up can lose the following command as well. Two scenes are too small a sample to establish general reliability.</p>
+<aside><b>Board versus twin.</b> Four of six paired runs matched exactly. In both Day 1 final runs one wave fired at 58.2 s on the board and 58.4 s in Python. Scores stayed the same. ESP-NN uses a multiplier and shift where the twin rounds a floating-point product, one possible source of threshold differences.</aside>
+<footer>CONTROLLED COMPARISON <span>06 / 08</span></footer></section>
+
+<section class="tight">
+<header>TEAM 12 &nbsp; / &nbsp; PARALLAX <span>ERROR ANALYSIS</span></header>
+<h2>Where the doorbell made mistakes</h2>
+<h3>1 &nbsp; A missed knock also cost a ring</h3>
+<p>The Day 1 answer key places a knock at 110.627 s. The detector did not report it. It recognized “go” at 113.790 s with a displayed confidence of 1.00, but there was no open command window. The scorer therefore counted a missed visitor and a missed ring. Three of the four missed Day 1 gestures were knocks.</p>
+<h3>2 &nbsp; One wave caused two visitor alerts</h3>
+<p>Day 2 had one wave at 128.219 s. The board reported waves at 128.399 and 130.399 s, exactly one two-second cooldown apart. Another pair appeared at 211.4 and 213.4 s. A persistent prediction can retrigger after cooldown. We would test whether requiring a return to idle loses closely spaced visitors.</p>
+<h3>3 &nbsp; “On” became “off”</h3>
+<p>The expected word at 257.013 s on Day 2 was “on”. The detector reported “off” at 257.290 s with 0.912 confidence. The door cancelled instead of taking a message. The event log alone does not establish why the classes were confused. We would compare noisy and clean versions before changing thresholds.</p>
+<h3>What happened with a model trained for a different door</h3>
+<table class="dense"><tr><th>First 60 s of Day 1<br>Kit settings</th><th>False<br>words</th><th>Gesture<br>R / P</th><th>Action recall<br>(correct) / precision</th><th>Extra<br>actions</th><th>False<br>wakes/h</th></tr>{{DEMO_ROWS}}</table>
+<p>The kit word model reported “stop” {{DEMO_STOP}} times during a minute with no target words. It generated {{DEMO_CANCEL}} false cancellations. Our models produced no false words on the same excerpt. This illustrates how a change in the input environment can defeat even high-confidence predictions.</p>
+<h3>Additional board tests with frozen settings</h3>
+<table class="dense numeric"><tr><th>Scene</th><th>Correct</th><th>Recall</th><th>Precision</th><th>Wakes/h¹</th><th>Replies²</th><th>Hub delay</th></tr>{{FOLLOW}}</table>
+<small>¹ False visitor wake-ups per streamed hour. &nbsp; ² Replies with A1 predictions / board decisions. The two Day 3 runs use the same scene.</small>
+<p>Four of five missed gestures on Day 3 were knocks. With kit settings, the twin found {{D3B_COR}} of {{D3_TRUE}} actions and produced {{D3B_FW}} false wakes/h. The frozen board settings lost one correct action and halved the false-wake rate. On Day 5 we took no wrong actions, but seven expected actions were missed.</p>
+<aside><b>Next experiment.</b> Keep these scenes as historical evidence. Evaluate any new knock detector and repeat suppression on fresh scenes, tracking missed urgent commands separately from ordinary visits.</aside>
+<h3>Hub timing</h3>
+<p>On Day 1, changing the hub address from <code>localhost</code> to <code>127.0.0.1</code> cut mean reply delay from {{LAT_HUB_LOCAL}} to {{LAT_HUB_127}} ms. Day 2 averaged {{LAT_HUB_127_2}} ms with IPv4. The paired detections were {{SAME}}. This metric starts when the laptop receives a decision and includes queueing and HTTP time.</p>
+<footer>FAILURES AND REPEATABILITY <span>07 / 08</span></footer></section>
+
+<section class="tight">
+<header>TEAM 12 &nbsp; / &nbsp; PARALLAX <span>RESPONSIBLE AI AND CONTRIBUTIONS</span></header>
+<h2>Responsible use and team contributions</h2>
+<p><b>Missed visits and false alerts.</b> A false urgent alert can wake the owner at night. Missing a visitor can leave someone without help. We favored precision and let urgent requests bypass DND. We still missed one of two urgent actions on Day 2. A manual call button would provide a fallback.</p>
+<p><b>Privacy.</b> In deployment, local processing could keep conversations private but make error replay harder. Visitor times still reveal routines, so we would restrict log access and retention. In this simulation the laptop already holds the inputs.</p>
+<p><b>Reply accuracy.</b> Our template reports actions and held requests without guessing who visited. It displays “unknown” if A1 fails. A wrong detection can still produce a misleading reply. The optional language model was disabled.</p>
+<p><b>Access.</b> Simulated inputs cannot establish performance across accents, speech impairments, tremor, limited reach or noisy doorways. We would measure missed visits and false urgent alerts across groups with consenting participants.</p>
+<h3>Who did what</h3>
+<table class="dense"><tr><th style="width:36%">Team member</th><th>Contribution</th></tr>
+<tr><td><b>Gunasagar D</b></td><td>Audio features, word model selection and speech errors</td></tr>
+<tr><td><b>Nithesh B S</b></td><td>Gesture model, detection rules, settings search and voting experiment</td></tr>
+<tr><td><b>Vikas Y K</b></td><td>Memory placement, kernels, UART setup, processing costs and energy</td></tr>
+<tr><td><b>Naga Venkata Akhilesh Chandaluri</b></td><td>Battery integration, replies, latency, evaluation and responsible AI</td></tr></table>
+<h3>Reproducing the experiment</h3>
+<p class="note">Use the full kit, speech pool, final sketch and A1 API. Run <code>RUN_DEMO.cmd</code> at 1×. Connect CH343 UART at 921600 baud with USB CDC on boot disabled. We used core 3.3.3, OPI PSRAM, 16 MB flash and a 16 KiB RX buffer.</p>
+<small>Python 3.13 · PyTorch 2.15.0 · pyserial 3.5 · Requests 2.34.2 · Matplotlib 3.11.2. Installed versions differing from the kit pins were NumPy 2.5.5, FastAPI 0.166.0 and Uvicorn 0.56.0.</small>
+<h3>LLM use and verification</h3>
+<p>We used Claude Code for integration planning, ESP-NN setup, detector ideas and latency debugging. Its initial QAT2 recommendation did not hold up on the stream. A wider voting window also failed to improve Day 1. We retained consecutive matches. We tested the suggested IPv4 fix with paired board runs.</p>
+<p>We checked the power figures against the datasheet after an unsuccessful PDF lookup. An early draft described a demo-model experiment before it ran. We replaced that claim with the first-minute board results. We also corrected the visitor count, timing source and search size using the saved files.</p>
+<p>We used OpenAI Codex for the launcher, rehearsal, documentation and report review. Its earlier viva notes counted scales in the reported parameter bytes. Checking <code>mlpWeightBytes()</code> showed that this figure includes weights and biases only. We also checked the selected F1 and the outgoing summary frame against the sweep and firmware.</p>
+<aside><b>Evidence.</b> All {{N_RUNS}} local board records passed transport checks, including two 60-second tests. We verified the notebook exports, board logic, battery replies, DND behavior and recorded scores with 82 automated checks. A valid stream can still contain recognition errors.</aside>
+<footer>PROJECT RECORD <span>08 / 08</span></footer></section></body></html>

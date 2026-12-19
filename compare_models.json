@@ -1,0 +1,72 @@
+{
+ "word_float32": {
+  "acc": 0.8889,
+  "mean_top_prob_correct": 0.982,
+  "frac_correct_above_0_8": 0.984
+ },
+ "word_ptq8": {
+  "acc": 0.8889,
+  "mean_top_prob_correct": 0.982,
+  "frac_correct_above_0_8": 0.969
+ },
+ "word_ptq4": {
+  "acc": 0.875,
+  "mean_top_prob_correct": 0.983,
+  "frac_correct_above_0_8": 0.984
+ },
+ "word_ptq2": {
+  "acc": 0.5417,
+  "mean_top_prob_correct": 0.576,
+  "frac_correct_above_0_8": 0.231
+ },
+ "word_qat8": {
+  "acc": 0.8889,
+  "mean_top_prob_correct": 0.979,
+  "frac_correct_above_0_8": 0.953
+ },
+ "word_qat4": {
+  "acc": 0.8889,
+  "mean_top_prob_correct": 0.98,
+  "frac_correct_above_0_8": 0.969
+ },
+ "word_qat2": {
+  "acc": 0.8472,
+  "mean_top_prob_correct": 0.907,
+  "frac_correct_above_0_8": 0.852
+ },
+ "gesture_float32": {
+  "acc": 0.9417,
+  "mean_top_prob_correct": 0.968,
+  "frac_correct_above_0_8": 0.947
+ },
+ "gesture_ptq8": {
+  "acc": 0.9417,
+  "mean_top_prob_correct": 0.968,
+  "frac_correct_above_0_8": 0.947
+ },
+ "gesture_ptq4": {
+  "acc": 0.9167,
+  "mean_top_prob_correct": 0.976,
+  "frac_correct_above_0_8": 0.973
+ },
+ "gesture_ptq2": {
+  "acc": 0.475,
+  "mean_top_prob_correct": 0.743,
+  "frac_correct_above_0_8": 0.474
+ },
+ "gesture_qat8": {
+  "acc": 0.9167,
+  "mean_top_prob_correct": 0.983,
+  "frac_correct_above_0_8": 0.982
+ },
+ "gesture_qat4": {
+  "acc": 0.9167,
+  "mean_top_prob_correct": 0.98,
+  "frac_correct_above_0_8": 0.973
+ },
+ "gesture_qat2": {
+  "acc": 0.9417,
+  "mean_top_prob_correct": 0.775,
+  "frac_correct_above_0_8": 0.549
+ }
+}
